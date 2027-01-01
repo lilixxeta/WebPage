@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<title>NerdHunt</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1 class="name">NerdHunt</h1>
+        <ul class="header-links">
+            <li><a href="./cart.html">Cart (3)</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+        </ul>
+    </header>
+    <ul class="main-nav">
+        <li><a href="../Index.html">Home</a></li>
+        <li><a href="./clothing.html">Clothing</a></li>
+        <li><a href="./figures.html">Figures</a></li>
+        <li><a href="./plushies.html">Plushies</a></li>
+        <li><a href="./posters.html">Posters</a></li>
+    </ul>
+
+    <main class="cart-page">
+        <header class="cart-heading">
+            <h1>Your Cart</h1>
+            <p>3 items in your cart</p>
+        </header>
+
+        <div class="cart-layout">
+            <section class="cart-items" aria-label="Items in your cart">
+                <article class="cart-item">
+                    <img class="cart-item-image" src="../images/gojo_plushie.png" alt="Gojo plushie">
+                    <div class="cart-item-details">
+                        <span class="cart-item-category">Plushie</span>
+                        <h2>Gojo Plushie</h2>
+                    </div>
+                    <label class="visually-hidden" for="plushie-quantity">Gojo plushie quantity</label>
+                    <input class="cart-quantity" id="plushie-quantity" type="number" min="1" value="1">
+                    <p class="cart-item-price">50 €</p>
+                </article>
+
+                <article class="cart-item">
+                    <img class="cart-item-image" src="../images/jjkposter1.jpg" alt="Gojo and Geto poster">
+                    <div class="cart-item-details">
+                        <span class="cart-item-category">Poster</span>
+                        <h2>Gojo and Geto Poster</h2>
+                    </div>
+                    <label class="visually-hidden" for="poster-quantity">Gojo and Geto poster quantity</label>
+                    <input class="cart-quantity" id="poster-quantity" type="number" min="1" value="1">
+                    <p class="cart-item-price">20 €</p>
+                </article>
+
+                <article class="cart-item">
+                    <img class="cart-item-image" src="../images/lucy.png" alt="Lucy collectible figure">
+                    <div class="cart-item-details">
+                        <span class="cart-item-category">Figure</span>
+                        <h2>Lucy Collectible Figure</h2>
+                    </div>
+                    <label class="visually-hidden" for="figure-quantity">Lucy figure quantity</label>
+                    <input class="cart-quantity" id="figure-quantity" type="number" min="1" value="2">
+                    <p class="cart-item-price">75 €</p>
+                </article>
+            </section>
+
+            <aside class="cart-summary" aria-labelledby="summary-title">
+                <h2 id="summary-title">Order Summary</h2>
+                <dl class="summary-lines">
+                    <div><dt>Subtotal</dt><dd>145 €</dd></div>
+                    <div><dt>Shipping</dt><dd>Free</dd></div>
+                    <div class="summary-total"><dt>Total</dt><dd>145 €</dd></div>
+                </dl>
+                <button class="checkout-button" type="button">Proceed to Checkout</button>
+                <a class="continue-shopping" href="../Index.html">Continue Shopping</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="copyright">
+            <p>
+                © 2026 Lidia Castillo Ruiz - Tots els drets reservats
+            </p>
+    </footer>
+</body>
+</html>

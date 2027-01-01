@@ -5,14 +5,21 @@
 }
 
 body {
-	background-color: #0A0A0F;
+	background-image: url("../images/backgroundcity.jpg");
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
 	color: #8B5CF6;
+    text-shadow: 0 0 8px #87628b;
 	margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 /* MENU */
 
-ul {
+.main-nav {
     list-style-type: none;
     background-color: #17132B;
     outline: none;
@@ -25,41 +32,69 @@ ul {
     flex-wrap: wrap;
 }
 
-ul li {
+.main-nav li {
     font-size: 30px;
     font-weight: bold;
     font-style: oblique;
     text-align: left;
 }
 
-ul li a {
+.main-nav li a {
     font-family: 'Orbitron', sans-serif;
     text-decoration: none;
     color: white;
+    text-shadow: 0 0 8px #EC4899;
 }
 
-/* Cart a la derecha del todo */
-
-ul li:last-child {
-    margin-left: auto;
-}
-
-ul li a:hover {
+.main-nav li a:hover,
+.header-links li a:hover {
     color: #EC4899;
     text-shadow: 0 0 10px #EC4899;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 15px 40px;
+    background-color: #1f193a;
+}
+
+.header-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.header-links li {
+    font-size: 24px;
+    font-weight: bold;
+    font-style: oblique;
+}
+
+.header-links li a {
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    text-decoration: none;
 }
 
 /* FOOTER */
 
 .copyright {
     background-color: #1b1b1a;
-    padding: 10px 15px;
-    border-radius: 15px;
-    box-shadow: 0px 0px 20px #C7FF00;
-    width: 304px;
+    padding: 15px 35px;
+    border-top: 1px solid #C7FF00;
+    box-shadow: 0 -2px 20px #C7FF00;
+    border-radius: 0;
+    width: 100%;
     box-sizing: border-box;
-    margin: 20px;
-    align-items: center;
+    margin: auto 0 0;
+    text-align: left;
 }
 
 .copyright p {
@@ -73,59 +108,878 @@ ul li a:hover {
 /* MAIN PAGE */
 
 .name {
-    background-color: #1f193a;
-    outline: none;
-    padding: 40px;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 30px;
+    background: none;
+    padding: 0;
     margin: 0;
     font-size: 50px;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 
 
-.title {
+.intro-banner {
+    box-sizing: border-box;
+    width: 1100px;
+    margin: 25px auto 25px;
+    padding: 35px 10px 35px 40px;
+    border: 3px solid #00F0FF;
+    border-radius: 12px;
     background-color: #1b1b1a;
-    padding: 20px 10px;
-    border-radius: 25px;
-    box-shadow: 0px 0px 30px #ff00aa;
-    width: 500px;
-    margin: 20px;
-    margin-top: 50px;
-    color:#ff00aa;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-    font-size: 40px;
-    text-align: center;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: left;
 }
 
-.title p {
-    font-size: 40px;
-    line-height: 1.35;
-    margin: 0;
+.title {
+    margin: 0 0 12px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 64px;
 }
 
 .maint {
-    background-color: #1b1b1a;
-    padding: 20px 25px;
-    border-radius: 25px;
-    box-shadow: 0px 0px 50px #00F0FF;
-    width: 700px;
-    margin: 20px;
-    margin-bottom: 60px;
-    margin-top: 60px;
-}
-
-.maint p {
+    max-width: 800px;
+    margin: 0;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     font-weight: bold;
-    font-size: 35px;
+    font-size: 23px;
     color: #00F0FF;
     line-height: 1.35;
+}
+
+.good {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-sizing: border-box;
+    width: 1200px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    border: 3px solid #EC4899;
+    border-radius: 15px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #EC4899;
+}
+
+.good > div {
+    flex: 1 1 200px;
+    text-align: center;
+    color: #EC4899;
+    font-weight: bold;
+}
+
+.good p {
     margin: 0;
 }
 
 .categories {
-
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+    justify-content: center;
 }
+
+.category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 250px;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 3px solid #EC4899;
+    border-radius: 15px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #EC4899;
+    transition: box-shadow 0.2s ease;
+}
+
+.category:hover {
+    box-shadow: 0 0 25px #EC4899, 0 0 40px #00F0FF;
+}
+
+.category p {
+    margin: 0 0 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.category img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cats {
+    box-sizing: border-box;
+    width: 250px;
+    margin: 15px auto 60px;
+    margin-bottom: 12px;
+    padding: 15px 40px;
+    border: 3px solid #00F0FF;
+    border-radius: 30px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    color: #EC4899;
+    text-align: center;
+}
+
+.highlight {
+    color: #00F0FF;
+    background-color: #2a2348;
+    padding: 2px 7px;
+    border-radius: 6px;
+    text-shadow: 0 0 8px #00F0FF;
+}
+
+/* CLOTHING */
+
+.clothing-banner {
+    box-sizing: border-box;
+    width: calc(100% - 200px);
+    margin: 25px auto;
+    padding: 8px 30px 18px;
+    border: 3px solid #00F0FF;
+    border-radius: 60px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.clothing-subbanner {
+    box-sizing: border-box;
+    width: 300px;
+    margin: 15px auto;
+    padding: 4px 0;
+    border: 2px solid #00F0FF;
+    border-radius: 40px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.clothing-subbanner h1{
+    margin: 0 0 8px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 42px;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+.clothing-banner .maint {
+    max-width: none;
+    white-space: nowrap;
+}
+
+.clothing-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 30px;
+    justify-content: center;
+}
+
+.clothing-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 340px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 3px solid #EC4899;
+    border-radius: 15px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #EC4899;
+    transition: box-shadow 0.2s ease;
+}
+
+.clothing-item:hover {
+    box-shadow: 0 0 25px #EC4899, 0 0 40px #00F0FF;
+}
+
+.clothing-item p {
+    margin: 0 0 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.clothing-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* FIGURES */
+
+.figures-banner {
+    box-sizing: border-box;
+    width: calc(100% - 200px);
+    margin: 25px auto;
+    padding: 8px 30px 18px;
+    border: 3px solid #00F0FF;
+    border-radius: 60px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.figures-subbanner {
+    box-sizing: border-box;
+    width: 300px;
+    margin: 15px auto;
+    padding: 4px 0;
+    border: 2px solid #00F0FF;
+    border-radius: 40px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.figures-subbanner h1{
+    margin: 0 0 8px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 42px;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+.figures-banner .maint {
+    max-width: none;
+    white-space: nowrap;
+}
+
+.figures-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 30px;
+    justify-content: center;
+}
+
+.figures-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 340px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 3px solid #EC4899;
+    border-radius: 15px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #EC4899;
+    transition: box-shadow 0.2s ease;
+}
+
+.figures-item:hover {
+    box-shadow: 0 0 25px #EC4899, 0 0 40px #00F0FF;
+}
+
+.figures-item p {
+    margin: 0 0 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.figures-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* MANGA */
+
+.manga-banner {
+    box-sizing: border-box;
+    width: calc(100% - 200px);
+    margin: 25px auto;
+    padding: 8px 30px 18px;
+    border: 3px solid #00F0FF;
+    border-radius: 60px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.manga-subbanner {
+    box-sizing: border-box;
+    width: 300px;
+    margin: 15px auto;
+    padding: 4px 0;
+    border: 2px solid #00F0FF;
+    border-radius: 40px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.manga-subbanner h1{
+    margin: 0 0 8px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 42px;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+.manga-banner .maint {
+    max-width: none;
+    white-space: nowrap;
+}
+
+.manga-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 30px;
+    justify-content: center;
+}
+
+.manga-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 340px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 3px solid #EC4899;
+    border-radius: 15px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #EC4899;
+    transition: box-shadow 0.2s ease;
+}
+
+.manga-item:hover {
+    box-shadow: 0 0 25px #EC4899, 0 0 40px #00F0FF;
+}
+
+.manga-item p {
+    margin: 0 0 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.manga-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* PLUSHIES */
+
+.plushies-banner {
+    box-sizing: border-box;
+    width: calc(100% - 200px);
+    margin: 25px auto;
+    padding: 8px 30px 18px;
+    border: 3px solid #00F0FF;
+    border-radius: 60px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.plushies-subbanner {
+    box-sizing: border-box;
+    width: 300px;
+    margin: 15px auto;
+    padding: 4px 0;
+    border: 2px solid #00F0FF;
+    border-radius: 40px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.plushies-subbanner h1{
+    margin: 0 0 8px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 42px;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+.plushies-banner .maint {
+    max-width: none;
+    white-space: nowrap;
+}
+
+.plushies-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 30px;
+    justify-content: center;
+}
+
+.plushies-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 340px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 3px solid #EC4899;
+    border-radius: 15px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #EC4899;
+    transition: box-shadow 0.2s ease;
+}
+
+.plushies-item:hover {
+    box-shadow: 0 0 25px #EC4899, 0 0 40px #00F0FF;
+}
+
+.plushies-item p {
+    margin: 0 0 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.plushies-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* POSTERS */
+
+.posters-banner {
+    box-sizing: border-box;
+    width: calc(100% - 200px);
+    margin: 25px auto;
+    padding: 8px 30px 18px;
+    border: 3px solid #00F0FF;
+    border-radius: 60px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.posters-subbanner {
+    box-sizing: border-box;
+    width: 300px;
+    margin: 15px auto;
+    padding: 4px 0;
+    border: 2px solid #00F0FF;
+    border-radius: 40px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.posters-subbanner h1{
+    margin: 0 0 8px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 42px;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+.posters-banner .maint {
+    max-width: none;
+    white-space: nowrap;
+}
+
+.posters-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 30px;
+    justify-content: center;
+}
+
+.posters-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 340px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 3px solid #EC4899;
+    border-radius: 15px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #EC4899;
+    transition: box-shadow 0.2s ease;
+}
+
+.posters-item:hover {
+    box-shadow: 0 0 25px #EC4899, 0 0 40px #00F0FF;
+}
+
+.posters-item p {
+    margin: 0 0 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.posters-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* CART */
+
+.cart-page {
+    width: calc(100% - 32px);
+    max-width: 1088px;
+    margin: 0 auto;
+    padding: 34px 0 28px;
+    box-sizing: border-box;
+}
+
+.cart-heading {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 6px 24px 12px;
+    border: 3px solid #00F0FF;
+    border-radius: 60px;
+    background-color: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.cart-heading h1 {
+    margin: 0 0 6px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 46px;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+.cart-heading p {
+    max-width: 800px;
+    margin: 0;
+    color: #00F0FF;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.35;
+}
+
+.cart-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 24px;
+}
+
+.cart-items {
+    display: flex;
+    flex: 2 1 600px;
+    flex-direction: column;
+    min-width: 0;
+    gap: 16px;
+}
+
+.cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    min-height: 110px;
+    padding: 16px;
+    box-sizing: border-box;
+    border: 3px solid #EC4899;
+    border-radius: 12px;
+    background: #1b1b1a;
+    box-shadow: 0 0 15px #EC4899;
+    transition: box-shadow 0.2s ease;
+}
+
+.cart-item:hover {
+    box-shadow: 0 0 25px #EC4899, 0 0 40px #00F0FF;
+}
+
+.cart-item-image {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+    background: #2a2348;
+    object-fit: cover;
+}
+
+.cart-item-details {
+    flex: 1 1 60px;
+    min-width: 0;
+}
+
+.cart-item-category {
+    color: #00F0FF;
+    font-size: 13px;
+}
+
+.cart-item-details h2 {
+    margin: 5px 0 0;
+    color: #EC4899;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+}
+
+.cart-quantity {
+    width: 42px;
+    height: 36px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border: 1px solid #00F0FF;
+    border-radius: 6px;
+    color: #fff;
+    background: #17132B;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: none;
+}
+
+.cart-item-price {
+    flex: 0 0 80px;
+    margin: 0;
+    margin-left: auto;
+    color: #C7FF00;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cart-summary {
+    flex: 1 1 260px;
+    min-width: 0;
+    padding: 26px 24px 24px;
+    box-sizing: border-box;
+    border: 3px solid #00F0FF;
+    border-radius: 12px;
+    background: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+}
+
+.cart-summary h2 {
+    margin: 0 0 20px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 24px;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+.summary-lines {
+    margin: 0 0 24px;
+}
+
+.summary-lines > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid #49405d;
+}
+
+.summary-lines dt,
+.summary-lines dd {
+    margin: 0;
+    color: #fff;
+}
+
+.summary-total {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.checkout-button {
+    width: 100%;
+    min-height: 46px;
+    border: 0;
+    border-radius: 6px;
+    background: #EC4899;
+    color: #1b1b1a;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 12px #EC4899;
+}
+
+.checkout-button:hover {
+    background: #00F0FF;
+    box-shadow: 0 0 16px #00F0FF;
+}
+
+.continue-shopping {
+    display: block;
+    margin-top: 17px;
+    color: #00F0FF;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 0 0 8px #00F0FF;
+}
+
+.continue-shopping:hover {
+    text-decoration: underline;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* CONTACT */
+
+.contact-heading {
+    width: calc(100% - 32px);
+    max-width: 760px;
+    margin: 24px auto 20px;
+    padding: 10px 24px 12px;
+    box-sizing: border-box;
+    border: 3px solid #00F0FF;
+    border-radius: 60px;
+    background: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+    text-align: center;
+}
+
+.contact-heading h1 {
+    margin: 0 0 6px;
+    color: #ff00aa;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 46px;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+.contact-heading p {
+    margin: 0;
+    color: #00F0FF;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+main > form {
+    width: calc(100% - 32px);
+    max-width: 760px;
+    margin: 0 auto 32px;
+    padding: 24px;
+    box-sizing: border-box;
+    border: 3px solid #00F0FF;
+    border-radius: 12px;
+    background: #1b1b1a;
+    box-shadow: 0 0 15px #00F0FF;
+}
+
+main > form fieldset {
+    min-width: 0;
+    margin: 0 0 18px;
+    padding: 14px;
+    border: 2px solid #EC4899;
+    border-radius: 10px;
+    background: #17132B;
+}
+
+main > form legend {
+    padding: 0 8px;
+    color: #ff00aa;
+    font-weight: bold;
+    text-shadow: 0 0 8px #EC4899;
+}
+
+main > form label {
+    color: #00F0FF;
+    font-weight: bold;
+}
+
+main > form input[type="text"], main > form input[type="email"], main > form input[type="tel"], main > form select, main > form textarea {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+    box-sizing: border-box;
+    border: 1px solid #716789;
+    border-radius: 6px;
+    background: #1b1b1a;
+    color: #fff;
+    font: inherit;
+    text-shadow: none;
+}
+
+main > form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+main > form input::placeholder, main > form textarea::placeholder {
+    color: #a89bbd;
+}
+
+main > form input:focus, main > form select:focus, main > form textarea:focus {
+    outline: 2px solid #00F0FF;
+    outline-offset: 2px;
+}
+
+main > form input[type="radio"], main > form input[type="checkbox"] {
+    accent-color: #EC4899;
+}
+
+main > form > p {
+    color: #00F0FF;
+}
+
+main > form button {
+    margin: 4px 0 0 8px;
+    padding: 10px 16px;
+    border: 2px solid #EC4899;
+    border-radius: 6px;
+    background: #EC4899;
+    color: #1b1b1a;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main > form button[type="reset"] {
+    background: transparent;
+    color: #00F0FF;
+    border-color: #00F0FF;
+}
+
+main > form button:hover {
+    box-shadow: 0 0 12px #EC4899;
+}
+
